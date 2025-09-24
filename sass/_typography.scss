@@ -1,0 +1,99 @@
+%heading {
+  font-family: $font-display;
+  font-weight: 400;
+}
+
+@mixin heading-variants {
+  &--light {
+    color: $color-grey-light-1;
+  }
+
+  &--dark {
+    color: $color-grey-dark-1;
+  }
+}
+
+// just for the experience of good practice
+@mixin heading-size($font-size) {
+  font-size: $font-size;
+}
+
+.heading-1 {
+  @extend %heading;
+  @include heading-size(4.5rem);
+  color: $color-grey-light-1;
+  line-height: 1;
+}
+
+.heading-2 {
+  @extend %heading;
+  @include heading-variants;
+  @include heading-size(4rem);
+  font-style: italic;
+  line-height: 1;
+}
+
+.heading-3 {
+  @extend %heading;
+  @include heading-size(1.6rem);
+  color: $color-primary;
+  text-transform: uppercase;
+}
+
+.heading-4 {
+  @extend %heading;
+  @include heading-variants;
+  @include heading-size(1.9rem);
+}
+
+// also, the code below added for practice in %placeholder and @mixins
+%btn-base {
+  border: none;
+  border-radius: 0;
+  font-family: $font-display;
+  transition: all .2s;
+  cursor: pointer;
+}
+
+@mixin btn-size($padding, $f-size: 1.5rem) {
+  padding: $padding;
+  font-size: $f-size;
+}
+
+@mixin btn-variant($bg-color, $color, $hover-color: auto) {
+  background-color: $bg-color;
+  color: $color;
+
+  @if $hover-color == 'auto' {
+    &:hover {
+      background-color: darken($bg-color, 10%);
+    }
+  } @else if $hover-color {
+    &:hover {
+      background-color: $hover-color;
+    }
+  }
+}
+
+.btn {
+  @extend %btn-base;
+  @include btn-size(1.5rem 3rem);
+  @include btn-variant($color-primary, #fff, $color-primary-dark);
+  text-transform: uppercase;
+}
+
+.mb-sm {
+  margin-bottom: 2rem
+}
+
+.mb-md {
+  margin-bottom: 3rem
+}
+
+.mb-lg {
+  margin-bottom: 4rem
+}
+
+.mb-hg {
+  margin-bottom: 8rem
+}
